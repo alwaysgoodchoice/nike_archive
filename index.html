@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>액상 대마 집단 성폭행 사건 | 언론보도 아카이브 | 법률사무소 니케</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #011120;
+    --navy-mid: #0f1e36;
+    --navy-light: #1a2f4a;
+    --navy-section: #0b1928;
+    --gold: #d4a843;
+    --gold-dim: #a07c2a;
+    --gold-faint: rgba(212,168,67,0.08);
+    --gold-border: rgba(212,168,67,0.25);
+    --blue: #4380d6;
+    --blue-light: #91b9f1;
+    --text-primary: #f0ead8;
+    --text-secondary: #9ba8bb;
+    --text-muted: #5a6a7e;
+    --border: rgba(212,168,67,0.18);
+    --border-dim: rgba(255,255,255,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--navy);
+    color: var(--text-primary);
+    font-family: 'Pretendard', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-header .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .site-header .back-link {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    height: 2px;
+    background: var(--border-dim);
+    position: sticky;
+    top: 57px;
+    z-index: 99;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ── CASE HEADER ── */
+  .case-header {
+    padding: 2.5rem 1.25rem 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .case-header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 70%);
+  }
+
+  .case-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+  .case-header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 1px;
+    font-weight: 500;
+  }
+  .tag-crime {
+    background: rgba(212,168,67,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(212,168,67,0.3);
+  }
+  .tag-media-tv {
+    background: rgba(67,128,214,0.12);
+    color: var(--blue-light);
+    border: 1px solid rgba(67,128,214,0.3);
+  }
+  .tag-appeal {
+    background: rgba(212,168,67,0.06);
+    color: var(--gold-dim);
+    border: 1px solid rgba(212,168,67,0.15);
+  }
+
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+  }
+  .case-hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .case-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .meta-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .meta-key {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    min-width: 60px;
+    flex-shrink: 0;
+  }
+  .meta-val {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* ── TOC ── */
+  .toc {
+    margin: 1.5rem 1.25rem 0;
+    padding: 1.25rem;
+    background: var(--navy-section);
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+  }
+  .toc-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .toc-item a {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: color 0.2s;
+  }
+  .toc-item a:hover { color: var(--gold); }
+  .toc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    min-width: 1.2rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 2rem 1.25rem;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--gold-border) 0, var(--gold-border) 4px,
+      transparent 4px, transparent 8px
+    );
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 1.5px solid var(--text-muted);
+  }
+  .timeline-dot.highlight {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,168,67,0.15);
+  }
+  .timeline-dot.nike {
+    background: var(--navy);
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(67,128,214,0.1);
+  }
+  .timeline-date {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-event {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .timeline-event.em { color: var(--text-primary); }
+  .timeline-detail {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    line-height: 1.55;
+  }
+
+  /* ── PRESS ── */
+  .video-embed {
+    background: var(--navy-section);
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .video-embed iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+    border: none;
+  }
+  .video-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .video-caption a {
+    color: var(--blue-light);
+    text-decoration: none;
+    font-size: 0.7rem;
+  }
+
+  .press-quote {
+    background: var(--navy-section);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem;
+    border-radius: 0 2px 2px 0;
+    margin-bottom: 0.5rem;
+  }
+  .press-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+  }
+  .press-quote-source {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  /* ── COMPARE ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .compare-card {
+    background: var(--navy-section);
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .compare-head {
+    padding: 0.6rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .compare-head.press {
+    background: rgba(67,128,214,0.1);
+    color: var(--blue-light);
+    border-bottom: 1px solid rgba(67,128,214,0.15);
+  }
+  .compare-head.fact {
+    background: rgba(212,168,67,0.08);
+    color: var(--gold);
+    border-bottom: 1px solid rgba(212,168,67,0.15);
+  }
+  .compare-body {
+    padding: 1rem;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  .compare-body p + p { margin-top: 0.65rem; }
+
+  /* ── CLIENT ── */
+  .client-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .client-text p + p { margin-top: 0.9rem; }
+  .client-pull {
+    display: block;
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--gold-faint);
+    border-left: 2px solid var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* ── STRATEGY ── */
+  .strategy-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .strategy-card {
+    background: var(--navy-section);
+    border: 1px solid var(--border-dim);
+    border-radius: 2px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .strategy-card:hover { border-color: var(--gold-border); }
+  .strategy-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold-faint);
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .strategy-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  .strategy-why {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── LEGACY ── */
+  .legacy-section {
+    padding: 2rem 1.25rem;
+    background: var(--navy-section);
+    border-top: 1px solid var(--border);
+  }
+  .legacy-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+  .legacy-text p + p { margin-top: 0.9rem; }
+
+  /* ── NAV ── */
+  .case-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border-dim);
+  }
+  .case-nav-item {
+    padding: 1.25rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .case-nav-item:hover { background: var(--gold-faint); }
+  .case-nav-item:first-child { border-right: 1px solid var(--border-dim); }
+  .case-nav-item.next { text-align: right; }
+  .nav-direction {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .nav-title {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* ── CTA ── */
+  .bottom-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 0.9rem 1.25rem;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+  }
+  .cta-text {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .cta-text strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.77rem;
+  }
+  .cta-btn {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    border: none;
+    border-radius: 1px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-family: 'Pretendard', sans-serif;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cta-spacer { height: 4.5rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .case-header { animation: fadeUp 0.4s ease both; }
+  .toc { animation: fadeUp 0.4s 0.08s ease both; }
+  .section { animation: fadeUp 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/press" class="logo">LAWFIRM NIKE</a>
+  <a href="/press" class="back-link">← 사건 목록</a>
+</header>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- ① CASE HEADER -->
+<section class="case-header">
+  <p class="case-num">CASE · 001 · 2023–2025</p>
+  <div class="case-header-tags">
+    <span class="tag tag-crime">성범죄</span>
+    <span class="tag tag-crime">마약</span>
+    <span class="tag tag-media-tv">📺 SBS 8뉴스</span>
+    <span class="tag tag-appeal">항소심</span>
+  </div>
+  <h1 class="case-title">합성 대마를 이용한<br>집단 준강간·불법촬영 사건</h1>
+  <p class="case-hook">
+    6년에 걸쳐 20여 명의 피해자, 280GB의 영상.
+    SBS가 보도한 이 사건 뒤편에는,
+    언론이 포착하지 못한 또 다른 법적 쟁점들이 있었다.
+  </p>
+  <div class="case-meta">
+    <div class="meta-row">
+      <span class="meta-key">보도 매체</span>
+      <span class="meta-val">SBS 8뉴스 · JIBS (2023. 11. 10.)</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">죄명</span>
+      <span class="meta-val">특수준강간 / 준유사강간 / 준강제추행 / 카메라등이용촬영·반포 / 마약류관리법위반(향정)</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">심급</span>
+      <span class="meta-val">제주지방법원 1심 → 광주고등법원(제주) 항소심</span>
+    </div>
+  </div>
+</section>
+
+<!-- 목차 -->
+<nav class="toc">
+  <p class="toc-label">목차</p>
+  <ol class="toc-list">
+    <li class="toc-item"><a href="#timeline"><span class="toc-num">01</span> 사건 타임라인</a></li>
+    <li class="toc-item"><a href="#press"><span class="toc-num">02</span> 언론이 보도한 내용</a></li>
+    <li class="toc-item"><a href="#facts"><span class="toc-num">03</span> 실제로 무슨 일이 있었나</a></li>
+    <li class="toc-item"><a href="#client"><span class="toc-num">04</span> 의뢰인이 니케를 찾아온 이유</a></li>
+    <li class="toc-item"><a href="#approach"><span class="toc-num">05</span> 니케의 접근</a></li>
+    <li class="toc-item"><a href="#legacy"><span class="toc-num">06</span> 이 사건이 남긴 것</a></li>
+  </ol>
+</nav>
+
+<!-- ② 타임라인 -->
+<section class="section" id="timeline">
+  <p class="section-label">01 · Timeline</p>
+  <h2 class="section-title">사건 타임라인</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2017년경</div>
+      <div class="timeline-event">최초 범행 시작</div>
+      <div class="timeline-detail">수면제를 탄 음료, 이후 액상형 합성 대마 전자담배를 이용한 범행이 시작된 것으로 조사됨</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023. 10. 16.</div>
+      <div class="timeline-event em">이 사건의 핵심 범행</div>
+      <div class="timeline-detail">제주시 유흥주점에서 피해자를 만나 자택으로 이동. 액상 합성 대마 전자담배를 피우게 한 후 항거불능 상태의 피해자를 집단 강간하고 영상 촬영</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot highlight"></div>
+      <div class="timeline-date">2023. 11. 10.</div>
+      <div class="timeline-event em">SBS 8뉴스 보도</div>
+      <div class="timeline-detail">JIBS 안수경 기자가 구속 사실을 보도. 피해자 20여 명, 불법촬영 영상 280GB 등 수사 내용이 전국에 알려짐</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot nike"></div>
+      <div class="timeline-date">2023년 말</div>
+      <div class="timeline-event">법률사무소 니케 선임</div>
+      <div class="timeline-detail">구속 이후 기존 로펌에서 사건을 맡아 진행해오던 의뢰인 측은, 수사 및 기소 과정에서 변호 전략과 대응 방향에 의문을 갖기 시작했다. 사건이 단순한 선처 탄원 수준을 넘어 복합적인 법리 판단을 요구한다는 판단 하에, 형사 전문 변호인을 찾기 시작했고 법률사무소 니케를 선임했다.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2024년 초 ~ 재판 진행 중</div>
+      <div class="timeline-event">추가 범행 발각 · 별건 사건 병합</div>
+      <div class="timeline-detail">수사 과정에서 의뢰인의 추가 범행들이 드러났다. 별건으로 입건된 사건들이 병합되어 공소사실이 크게 늘어났고, 이것이 1심보다 항소심 형량이 증가한 주요 원인 중 하나가 됐다.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2024. 5. 2.</div>
+      <div class="timeline-event">제주지방법원 1심 선고</div>
+      <div class="timeline-detail">피고인들 각 징역 4년. 공개·고지명령 면제. 신상정보 등록기간 단축 없음</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2024년 하반기</div>
+      <div class="timeline-event">피고인·검사 쌍방 항소</div>
+      <div class="timeline-detail">피고인은 양형부당, 일부 사실오인 주장. 검사는 양형부당(너무 가벼움) 및 법리오해(몰수 관련) 주장</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot highlight"></div>
+      <div class="timeline-date">2025. 2. 12.</div>
+      <div class="timeline-event em">광주고등법원(제주) 항소심 선고</div>
+      <div class="timeline-detail">원심 파기. 피고인들 각 징역 7년. 별건 병합으로 공소사실이 대폭 늘어난 것이 형량 증가의 주요 요인. 압수된 휴대전화 전자정보 몰수 추가. 보호관찰 5년 부과</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ③ 언론 보도 -->
+<section class="section" id="press">
+  <p class="section-label">02 · Press</p>
+  <h2 class="section-title">언론이 보도한 내용</h2>
+
+  <div class="video-embed">
+    <iframe
+      src="https://www.youtube.com/embed/BVO2Yw4U0SY"
+      title="SBS 8뉴스 - 갑자기 정신 잃었어요…남자 둘이 6년간 벌인 짓"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+    <div class="video-caption">
+      <span>SBS 8뉴스 · JIBS 안수경 기자 · 2023. 11. 10.</span>
+      <a href="https://www.youtube.com/watch?v=BVO2Yw4U0SY" target="_blank">유튜브에서 보기 →</a>
+    </div>
+  </div>
+
+  <div class="press-quote">
+    <p class="press-quote-text">
+      "경찰 조사 결과 이들은 피해 여성에게 액상 합성 대마를 섞은 전자담배를 피우게 하고, 정신을 잃자 집단 성폭행한 것으로 드러났습니다. 또 성폭행 장면을 휴대전화로 촬영해 서로 공유한 것으로 확인됐습니다. 알고 보니 이들의 범행은 무려 6년에 걸쳐 벌어졌습니다."
+    </p>
+    <p class="press-quote-source">SBS 8뉴스 · 2023. 11. 10. 보도 중</p>
+  </div>
+
+  <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem; line-height:1.6;">
+    보도 당시 피해자 20여 명, 불법 촬영 영상 280GB, 6년에 걸친 범행이라는 수치가 전면에 부각됐다. 공범 C씨의 불구속 입건과 마약 판매책 추가 수사도 함께 언급됐다.
+  </p>
+</section>
+
+<!-- ④ 실제 사실관계 -->
+<section class="section" id="facts">
+  <p class="section-label">03 · Facts</p>
+  <h2 class="section-title">실제로 무슨 일이 있었나</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-head press">📺 언론이 강조한 프레임</div>
+      <div class="compare-body">
+        <p>6년·20여 명·280GB라는 수치 중심의 보도. 조직적이고 계획적인 연쇄 범죄라는 인상을 형성했다.</p>
+        <p>구속 직후 보도된 탓에, 수사 초기 단계의 혐의가 확정된 사실처럼 전달됐다.</p>
+        <p>피고인들이 단순히 동일한 수법을 반복한 것처럼 묘사됐으나, 실제 법적 판단은 사건별로 다르게 이루어졌다.</p>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-head fact">◆ 재판에서 확인된 사실관계</div>
+      <div class="compare-body">
+        <p>핵심 범행은 2023년 10월 제주시 자택에서의 1건. 두 피고인이 액상 합성 대마 전자담배를 이용해 피해자를 항거불능 상태에 이르게 한 후 순차적으로 강간하고 영상을 촬영했다.</p>
+        <p>의뢰인(피고인 2)은 마약 범행에서 일부 공소사실(합성대마 사용 2회 중 1회)에 대해 사실오인을 주장했으나, 항소심에서 자백진술의 구체성과 신빙성을 근거로 받아들여지지 않았다.</p>
+        <p>디지털 포렌식으로 추출된 전자정보(불법촬영물)의 물수 여부가 1·2심에서 다르게 판단됐다. 항소심은 피해자의 인격권 보호를 위해 물수가 타당하다고 판시했다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 의뢰인 -->
+<section class="section" id="client">
+  <p class="section-label">04 · Client</p>
+  <h2 class="section-title">의뢰인이 니케를 찾아온 이유</h2>
+
+  <div class="client-text">
+    <p>
+      SBS 보도가 나간 직후, 이 사건은 온라인에서 빠르게 퍼졌다. 실명은 보도되지 않았지만, 지역 커뮤니티와 SNS에는 이미 피고인을 특정하는 정보들이 돌고 있었다. 구속 직후부터 의뢰인 측은 다른 로펌을 통해 사건을 맡겼으나, 수사가 길어지고 공소사실이 확장되는 과정에서 변호 전략에 대한 의문이 쌓였다.
+    </p>
+    <p>
+      사건은 단순한 선처 탄원으로 해결될 규모가 아니었다. 여러 피해자, 복수의 죄명, 마약 관련 별건까지 병합되는 상황에서 의뢰인 측은 공소사실 하나하나를 법리적으로 검토하고 다툴 수 있는 형사 전문 변호인을 찾기 시작했다. 그렇게 법률사무소 니케를 찾아왔다.
+    </p>
+    <span class="client-pull">
+      "죄를 부인하는 게 아닙니다. 다만 공소사실 중 사실과 다른 부분이 있고,
+      의뢰인에게 불리하게 작용하는 증거 판단에 오류가 있다고 봤습니다."
+    </span>
+    <p>
+      니케는 기존 변호 자료를 처음부터 다시 검토했다. 의뢰인은 공범과 함께 기소됐지만, 범행 가담 정도와 법적 책임의 범위는 개별적으로 판단돼야 한다는 원칙 아래, 공소사실별로 사실관계와 증거를 세밀하게 분석했다.
+    </p>
+  </div>
+</section>
+
+<!-- ⑥ 니케의 접근 -->
+<section class="section" id="approach">
+  <p class="section-label">05 · Approach</p>
+  <h2 class="section-title">니케의 접근</h2>
+
+  <div class="strategy-cards">
+    <div class="strategy-card">
+      <div class="strategy-icon">01</div>
+      <div>
+        <p class="strategy-name">공소사실 개별 검토 · 사실오인 주장</p>
+        <p class="strategy-why">다수의 공소사실이 병합된 사건에서, 의뢰인에게 불리하게 인정된 사실 중 증거로 뒷받침되지 않는 부분을 특정해 항소심에서 사실오인을 다퉜다. 마약 관련 공소사실 2호(합성대마 사용)에 대해 자백 진술의 임의성과 신빙성에 문제를 제기했다.</p>
+      </div>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-icon">02</div>
+      <div>
+        <p class="strategy-name">디지털 증거 법리 대응</p>
+        <p class="strategy-why">압수된 휴대전화에서 추출된 전자정보의 몰수 여부는 당시 법원 간에도 판단이 엇갈리던 쟁점이었다. 1심은 물수 거부, 항소심은 물수 명령. 이처럼 빠르게 변화하는 디지털 증거 법리를 정확히 파악하고 의뢰인에게 유리한 해석을 적극적으로 주장했다.</p>
+      </div>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-icon">03</div>
+      <div>
+        <p class="strategy-name">양형 관련 유리한 사정 발굴</p>
+        <p class="strategy-why">사건의 사회적 파장이 큰 상황에서도, 의뢰인의 범행 인정과 반성, 피해자 일부와의 합의, 전과 없음 등 양형에 유리하게 작용할 수 있는 사정을 적극 정리했다. 항소심에서도 이 점들은 양형 이유로 언급됐다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 이 사건이 남긴 것 -->
+<section class="legacy-section" id="legacy">
+  <p class="section-label">06 · Legacy</p>
+  <h2 class="section-title" style="margin-bottom:1.25rem;">이 사건이 남긴 것</h2>
+  <div class="legacy-text">
+    <p>
+      이 사건은 마약과 성범죄가 결합된 복합 범죄가 어떻게 법원에서 다루어지는지를 보여준다. 언론은 구속 단계에서 충격적인 수치를 중심으로 보도했지만, 실제 재판은 그보다 훨씬 세밀한 사실 판단의 연속이었다.
+    </p>
+    <p>
+      특히 디지털 포렌식으로 추출된 전자정보를 형법상 몰수 대상으로 볼 수 있는지에 대해, 1심과 항소심이 정반대의 결론을 내렸다. 항소심은 이에 대해 상세한 법리 판단을 제시했고, 이는 향후 유사 사건에서 중요한 선례가 될 수 있다. 불법촬영 범죄에서 피해자 보호와 디지털 증거의 법적 성격은 앞으로도 계속 논의될 쟁점이다.
+    </p>
+    <p>
+      언론 보도 직후 사회적 공분이 극에 달한 상황에서도, 형사 변호인은 감정과 분리된 지점에서 법리를 검토해야 한다. 그것이 결국 적법한 절차와 공정한 재판이라는 원칙을 지키는 일이기도 하다.
+    </p>
+  </div>
+</section>
+
+<nav class="case-nav">
+  <a href="#" class="case-nav-item prev">
+    <div class="nav-direction">← 이전 사건</div>
+    <div class="nav-title">준비 중</div>
+  </a>
+  <a href="#" class="case-nav-item next">
+    <div class="nav-direction">다음 사건 →</div>
+    <div class="nav-title">준비 중</div>
+  </a>
+</nav>
+
+<div class="cta-spacer"></div>
+<div class="bottom-cta">
+  <div class="cta-text">
+    <strong>언론에 보도된 사건, 더 중요한 건 그 다음입니다</strong>
+    법률사무소 니케 · 무료 상담
+  </div>
+  <a href="tel:02-000-0000" class="cta-btn">지금 상담</a>
+</div>
+
+<script>
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    prog.style.width = (total > 0 ? (window.scrollY / total) * 100 : 0) + '%';
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
